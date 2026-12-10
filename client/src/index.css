@@ -1,0 +1,14 @@
+@import url('https://googleapis.com');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Saira", sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: "Saira", sans-serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "wdth" 100;
+  }
+}
