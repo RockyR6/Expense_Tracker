@@ -24,9 +24,9 @@ export const AuthProvider = ({ children }) => {
     }
 
     return(
-        <AuthContext.AuthProvider value={{user, register, login, logout}}>
+        <AuthContext value={{user, register, login, logout}}>
             {children}
-        </AuthContext.AuthProvider>
+        </AuthContext>
     )
 };
 

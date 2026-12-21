@@ -15,6 +15,13 @@ export const generateToken = (res, userId) => {
     })
 }
 
+// @desc    Get current logged-in user
+// @route   GET /api/auth/me
+export const getMe = async (req, res) => {
+  res.status(200).json(req.user);
+};
+
+
 //@desc Register a new user
 //@route POST /api/auth/register
 //@access Public
