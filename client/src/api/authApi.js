@@ -6,6 +6,7 @@ const getErrorMessage = (error, fallback) =>
 export const getProfileApi = async () => {
   try {
     const { data } = await api.get("/auth/me")
+    return data;
   } catch (error) {
     throw new Error(getErrorMessage(error, "Not authorized"))
   }
@@ -31,7 +32,7 @@ export const loginUserApi = async (Credential) => {
 
 export const logoutUserApi = async () => {
   try {
-    const { data } = await api.post("/api/logout");
+    const { data } = await api.post("/auth/logout");
     return data;
   } catch (error) {
     throw new Error(getErrorMessage(error, "Logout failed"));

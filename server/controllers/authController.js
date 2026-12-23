@@ -35,11 +35,11 @@ export const registerUser = async (req, res) => {
 
         const userExits = await userModel.findOne({ email })
 
-        if(!userExits){
+        if(userExits){
             return res.status(400).json({ message: "User already exists" })
         }
 
-        const salt = await bcrypt.getSalt(10)
+       const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(password, salt)
 
         const user = await userModel.create({
@@ -90,6 +90,6 @@ export const loginUser = async (req, res) => {
 // @desc    Logout user / clear cookie
 // @route   POST /api/auth/logout
 export const logoutUser = (req, res) => {
-    res.cookie("jwt", "", {httpOnly: true, expires: new Date(0)})
+    res.cookie("token", "", {httpOnly: true, expires: new Date(0)})
     res.json({message: "Logged out successfully"})
 }

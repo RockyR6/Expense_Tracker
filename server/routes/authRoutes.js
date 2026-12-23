@@ -1,7 +1,4 @@
 import express from "express";
-import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
-import userModel from "../models/userModel.js";
 import { getMe, loginUser, logoutUser, registerUser } from "../controllers/authController.js";
 import { protect } from "../middleware/authMiddleware.js";
 
