@@ -2,17 +2,35 @@ import {
   ArrowLeftRight,
   ChartPie,
   LayoutDashboardIcon,
+  LogOut,
   Wallet,
   X,
 } from "lucide-react";
 import React from "react";
+import { useAuth } from "../../context/AuthContext";
+import { useNavigate } from "react-router";
+import toast from "react-hot-toast";
 
 const Sidebar = ({ activePage, setActivePage, open, close }) => {
+
+  const {logout} = useAuth()
+  const navigate = useNavigate()
+
   const menuItems = [
     { name: "Dashboard", icon: LayoutDashboardIcon },
     { name: "Transactions", icon: ArrowLeftRight },
     { name: "Analytics", icon: ChartPie },
   ];
+
+  const handleLogout = async () => {
+    try {
+      await logout()
+      toast.success("Logged out successfully")
+      navigate("/login")
+    } catch (error) {
+      toast.error(error.message)
+    }
+  }
 
   return (
     <>
@@ -58,6 +76,16 @@ const Sidebar = ({ activePage, setActivePage, open, close }) => {
             </button>
           ))}
         </nav>
+
+        {/* logout button */}
+        <div>
+          <button
+          onClick={handleLogout}
+          className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
+          ><LogOut size={19}/>
+            Logout
+          </button>
+        </div>
       </aside>
     </>
   );

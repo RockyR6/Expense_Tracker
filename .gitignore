@@ -11,7 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
-dummy.jsx
+
+//ignore dummy
+src/dummy.jsx
 
 
 # Editor directories and files

@@ -7,8 +7,6 @@ const userSchema = new mongoose.Schema(
       required: [true, "Please add a name"],
       trim: true,
     },
-  },
-  {
     email: {
       type: String,
       required: [true, "Please add an email"],
@@ -16,15 +14,13 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
-  },
-  {
     password: {
       type: String,
       required: [true, "Please add a password"],
       minlength: [6, "Password must be at least 6 characters"],
     },
   },
-  {timestamps: true}
+  { timestamps: true }
 );
 
-export default mongoose.model("User", userSchema)
+export default mongoose.model("User", userSchema);

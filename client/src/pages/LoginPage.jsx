@@ -1,9 +1,103 @@
-import React from 'react'
+import { EyeOff, Wallet, Eye } from 'lucide-react'
+import { Link, useNavigate } from 'react-router'
+import { useAuth } from '../context/AuthContext'
+import { useState } from 'react'
+import toast from 'react-hot-toast'
 
 const LoginPage = () => {
+
+  const {login} = useAuth()
+  const navigate = useNavigate()
+
+  const [fromData, setFromData] = useState({email: "", password: ""})
+  const [loading, setLoading] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
+
+
+  const handlechange = (e) => {
+    setFromData((prev) => ({...prev, [e.target.name]: e.target.value}))
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setLoading(true)
+
+    try {
+      await login(fromData)
+      toast.success("Welcome back!")
+      navigate("/")
+    } catch (error) {
+      toast.error(error.message)
+    } finally{
+      setLoading(false)
+    }
+  }
+
   return (
-    <div>
-      
+    <div className='flex min-h-screen items-center justify-center bg-gray-50 p-4 text-gray-900 dark:bg-gray-950 dark:text-gray-100 '>
+      <div className='w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-gray-900'>
+        <div className='mb-6 flex items-center gap-3'>
+          <div className='rounded-xl bg-emerald-500 p-2.5 text-white'>
+            <Wallet size={24}/>
+          </div>
+          <div>
+            <h1 className='text-xl font-bold'>Welcome Back</h1>
+            <p className='text-sm text-gray-500 dark:text-gray-400'>Sign in to your SpendWise account</p>
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit} className='space-y-4'>
+          <div>
+            <label className='mb-1 block text-sm font-medium'>Email</label>
+            <input 
+            value={FormData.email}
+            onChange={handlechange}
+            type='email'
+            name='email'
+            required
+            placeholder='you@example.com'
+            className='w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500 dark:border-gray-700 dark:bg-gray-800'
+            />
+          </div>
+          <div>
+            <label className='mb-1 block text-sm font-medium'>Password</label>
+            <div className=' relative'>
+              <input type="text" 
+                value={fromData.password}
+                onChange={handlechange}
+                name='password'
+                required
+                placeholder='Enter your password'
+                className='w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 pr-10 text-sm outline-none focus:border-emerald-500 dark:border-gray-700 dark:bg-gray-800'
+              />
+              <button 
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide Password" : "Show password"}
+                type='button'
+                className='absolute inset-y-0 right-3 flex cursor-pointer items-center text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
+              >
+                {showPassword ? <EyeOff size={18}/> : <Eye size={18}/>}
+              </button>
+            </div>
+          </div>
+          <button
+          disabled={loading}
+          type='submit'
+          className='w-full cursor-pointer rounded-lg bg-emerald-500 py-2.5 text-sm font-semibold text-white hover:bg-emerald-600 disabled: opacity-60'
+          >
+            {loading ? "Signing in...": "Sign In"}
+          </button>
+        </form>
+        <p
+          className='mt-6 text-center text-sm text-gray-500 dark:text-gray-400'>
+            Don&apos;t have an account?{" "}
+            <Link
+            to="/register"
+            className='font-medium text-emerald-600 hover:underline dark:text-emerald-400'
+            >Create one
+            </Link>
+          </p>
+      </div>
     </div>
   )
 }
